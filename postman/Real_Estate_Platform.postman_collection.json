@@ -1,0 +1,439 @@
+{
+  "info": {
+    "_postman_id": "a9b8c7d6-e5f4-4321-abcd-realestate001",
+    "name": "Real Estate Sales & Property Management Platform API",
+    "description": "Production-grade REST API collection for Apex Real Estate Sales Platform. Covers Authentication, Projects, Buildings, Elevation Explorer, Floors, Units, Private Properties (Villas/Houses), Favorites, Inquiries, Sales Agent Workflow, Super Admin Operations, Dynamic Currency & Settings.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "Login - Super Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@realestate.com\",\n  \"password\": \"Admin123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Login - Property Manager",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"manager@realestate.com\",\n  \"password\": \"Manager123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Login - Sales Agent",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"agent1@realestate.com\",\n  \"password\": \"Agent123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Login - Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"customer1@gmail.com\",\n  \"password\": \"Customer123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Register Customer Account",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Kidus Tesfaye\",\n  \"email\": \"kidus.tesfaye@example.com\",\n  \"phone\": \"+251911887766\",\n  \"password\": \"Kidus2026!\",\n  \"confirmPassword\": \"Kidus2026!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Get Profile (Me)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "me"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Projects & Inventory Hierarchy",
+      "item": [
+        {
+          "name": "Get All Projects",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/projects",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects"]
+            }
+          }
+        },
+        {
+          "name": "Get Project by Slug / ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/bole-residence",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "bole-residence"]
+            }
+          }
+        },
+        {
+          "name": "Get Buildings in Project",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/1/buildings",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "1", "buildings"]
+            }
+          }
+        },
+        {
+          "name": "Get Interactive Building Elevation (Signature Feature)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/buildings/1/elevation",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "buildings", "1", "elevation"]
+            }
+          }
+        },
+        {
+          "name": "Get Floor Units (Floor Explorer)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/floors/8/units",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "floors", "8", "units"]
+            }
+          }
+        },
+        {
+          "name": "Get Unit Details by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/units/11",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "units", "11"]
+            }
+          }
+        },
+        {
+          "name": "Search Units with Criteria",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/units?bedrooms=3&status=AVAILABLE&minPrice=5000000&maxPrice=10000000",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "units"],
+              "query": [
+                { "key": "bedrooms", "value": "3" },
+                { "key": "status", "value": "AVAILABLE" },
+                { "key": "minPrice", "value": "5000000" },
+                { "key": "maxPrice", "value": "10000000" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Private Properties (Villas & Houses)",
+      "item": [
+        {
+          "name": "Get All Private Properties",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/properties",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "properties"]
+            }
+          }
+        },
+        {
+          "name": "Get Property by Slug",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/properties/luxury-diplomatic-villa-old-airport",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "properties", "luxury-diplomatic-villa-old-airport"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Customer Favorites",
+      "item": [
+        {
+          "name": "Get Customer Favorites",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/favorites",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "favorites"]
+            }
+          }
+        },
+        {
+          "name": "Toggle Favorite Unit",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unitId\": 11\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/favorites/toggle",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "favorites", "toggle"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Inquiries & Sales Follow-Up",
+      "item": [
+        {
+          "name": "Submit Property Inquiry",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unitId\": 11,\n  \"customerName\": \"Dawit Kebede\",\n  \"customerEmail\": \"customer1@gmail.com\",\n  \"customerPhone\": \"+251922111222\",\n  \"message\": \"Interested in Unit A-803. Can you share the construction delivery milestone schedule?\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/inquiries",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "inquiries"]
+            }
+          }
+        },
+        {
+          "name": "Get Customer Inquiries",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/inquiries/my-inquiries",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "inquiries", "my-inquiries"]
+            }
+          }
+        },
+        {
+          "name": "Get Assigned Inquiries (Sales Agent)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/inquiries/assigned",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "inquiries", "assigned"]
+            }
+          }
+        },
+        {
+          "name": "Add Follow-Up Note",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"note\": \"Client visited presentation gallery. Scheduled private site tour for Thursday at 2:00 PM.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/inquiries/1/notes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "inquiries", "1", "notes"]
+            }
+          }
+        },
+        {
+          "name": "Update Inquiry Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"FOLLOW_UP\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/inquiries/1/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "inquiries", "1", "status"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Administration & Currency Settings",
+      "item": [
+        {
+          "name": "Get Admin Dashboard Metrics",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/dashboard",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "dashboard"]
+            }
+          }
+        },
+        {
+          "name": "Get Public Currency & System Settings",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/settings",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "settings"]
+            }
+          }
+        },
+        {
+          "name": "Update Company Currency (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company_currency\": \"ETB\",\n  \"currency_symbol\": \"ETB\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/settings",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "settings"]
+            }
+          }
+        },
+        {
+          "name": "Get Business Reports",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/reports",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "reports"]
+            }
+          }
+        },
+        {
+          "name": "Get Security Activity Logs",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/activity-logs",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "activity-logs"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
